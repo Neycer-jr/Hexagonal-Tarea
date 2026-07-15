@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gestión de Tareas - Arquitectura Hexagonal</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+</head>
+
+<body class="bg-light">
+
+<div class="container mt-5">
+
+    <div class="card shadow">
+
+        <div class="card-header bg-success text-white">
+
+            <h2 class="text-center">
+
+                Gestión de Tareas
+                <br>
+                Arquitectura Hexagonal
+
+            </h2>
+
+        </div>
+
+        <div class="card-body">
+
+            <form action="/agregar" method="POST">
+
+                <div class="mb-3">
+
+                    <label class="form-label">
+
+                        Título
+
+                    </label>
+
+                    <input
+                        type="text"
+                        name="titulo"
+                        class="form-control"
+                        required>
+
+                </div>
+
+                <div class="mb-3">
+
+                    <label class="form-label">
+
+                        Descripción
+
+                    </label>
+
+                    <textarea
+                        name="descripcion"
+                        rows="3"
+                        class="form-control"
+                        required></textarea>
+
+                </div>
+
+                <button class="btn btn-success">
+
+                    Agregar Tarea
+
+                </button>
+
+            </form>
+
+            <hr>
+
+            <table class="table table-bordered table-hover">
+
+                <thead class="table-dark">
+
+                    <tr>
+
+                        <th>ID</th>
+                        <th>Título</th>
+                        <th>Descripción</th>
+                        <th>Estado</th>
+                        <th>Acciones</th>
+
+                    </tr>
+
+                </thead>
+
+                <tbody>
+
+                {% for tarea in tareas %}
+
+                    <tr>
+
+                        <td>{{ tarea.id }}</td>
+
+                        <td>{{ tarea.titulo }}</td>
+
+                        <td>{{ tarea.descripcion }}</td>
+
+                        <td>
+
+                        {% if tarea.estado=="Pendiente" %}
+
+                            <span class="badge bg-warning text-dark">
+
+                                Pendiente
+
+                            </span>
+
+                        {% else %}
+
+                            <span class="badge bg-success">
+
+                                Completada
+
+                            </span>
+
+                        {% endif %}
+
+                        </td>
+
+                        <td>
+
+                            <a href="/estado/{{ tarea.id }}"
+                               class="btn btn-warning btn-sm">
+
+                                Estado
+
+                            </a>
+
+                            <a href="/editar/{{ tarea.id }}"
+                               class="btn btn-primary btn-sm">
+
+                                Editar
+
+                            </a>
+
+                            <a href="/eliminar/{{ tarea.id }}"
+                               class="btn btn-danger btn-sm"
+                               onclick="return confirm('¿Desea eliminar la tarea?')">
+
+                                Eliminar
+
+                            </a>
+
+                        </td>
+
+                    </tr>
+
+                {% endfor %}
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+</div>
+
+</body>
+
+</html>
