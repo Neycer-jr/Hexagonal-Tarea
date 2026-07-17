@@ -1,10 +1,6 @@
-
-Debe quedar así:
-
-````markdown
 # Sistema de Gestión de Tareas - Arquitectura Hexagonal
 
-Este proyecto es un sistema básico de gestión de tareas desarrollado en Python aplicando los principios de la **Arquitectura Hexagonal (Puertos y Adaptadores)**. Permite registrar, consultar y cambiar el estado de las tareas, manteniendo el núcleo de la aplicación totalmente aislado de las tecnologías externas.
+Este proyecto es un sistema básico de gestión de tareas desarrollado en Python aplicando los principios de la **Arquitectura Hexagonal (Puertos y Adaptadores)**.
 
 ## Estructura del Proyecto
 
@@ -23,7 +19,26 @@ El código está organizado en capas estrictas:
 ## Instalación
 
 1. Clonar el repositorio.
+2. Crear un entorno virtual.
+3. Activarlo.
+4. Instalar Flask.
+5. Ejecutar:
 
 ```bash
-git clone <URL_DEL_REPOSITORIO>
-cd Hexagonal-Tarea
+python app.py
+```
+
+## Funcionalidades
+
+- Registrar tareas.
+- Consultar tareas.
+- Editar tareas.
+- Eliminar tareas.
+- Cambiar el estado entre Pendiente y Completada.
+
+## Arquitectura
+
+- Domain
+- Application
+- Ports
+- Adapters
